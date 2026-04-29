@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<!-- ═══════════════ SEO META TAGS ═══════════════ -->
+<title>NothingZone – The Ultimate Collection | 18+</title>
+<meta name="description" content="The world's most exclusive collection. Discover content from every culture, every language, every corner of the globe. Adults only."/>
+<meta name="keywords" content="exclusive content, adult, collection, international, multilingual"/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://yourdomain.com/"/>
+
+<!-- Open Graph (for social sharing) -->
+<meta property="og:title" content="NothingZone – The Ultimate Collection"/>
+<meta property="og:description" content="You've been looking everywhere. It's finally here. In every language."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://yourdomain.com/"/>
+<meta property="og:image" content="https://yourdomain.com/og-image.jpg"/>
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="NothingZone – The Ultimate Collection"/>
+<meta name="twitter:description" content="You've been looking everywhere. It's finally here."/>
+
+<!-- Structured Data (JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "NothingZone",
+  "url": "https://yourdomain.com",
+  "description": "The ultimate multilingual collection of nothing.",
+  "inLanguage": ["en","ja","zh","ar","es","fr","de","ru","ko","hi"]
+}
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+
+<style>
+:root {
+  --neon-pink: #ff2d78;
+  --neon-cyan: #00f5ff;
+  --neon-purple: #bf00ff;
+  --neon-yellow: #ffe600;
+  --bg-deep: #04020e;
+  --bg-card: rgba(255,255,255,0.04);
+  --bg-card-hover: rgba(0,245,255,0.08);
+  --text-primary: #f0eaff;
+  --text-muted: rgba(240,234,255,0.45);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: 'Noto Sans JP', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+
+/* ── Stars background ── */
+.stars {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(1px 1px at 10% 20%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 60%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 10%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 80%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 35%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 75%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 15%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 90%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 50%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 40%, #fff 0%, transparent 100%);
+  opacity: 0.6;
+}
+
+/* ── Animated grid floor ── */
+.grid-floor {
+  position: fixed; bottom: 0; left: 0; right: 0; height: 40vh; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0,245,255,0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,255,0.12) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transform: perspective(400px) rotateX(60deg);
+  transform-origin: bottom center;
+  animation: gridMove 4s linear infinite;
+  mask-image: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+}
+@keyframes gridMove {
+  from { background-position: 0 0; }
+  to   { background-position: 0 60px; }
+}
+
+/* ── Floating sakura petals ── */
+.petal {
+  position: fixed; top: -40px; pointer-events: none; z-index: 1;
+  width: 12px; height: 12px;
+  background: var(--neon-pink);
+  clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+  opacity: 0;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ── Scanline overlay ── */
+.scanlines {
+  position: fixed; inset: 0; z-index: 2; pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 2px,
+    rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px
+  );
+}
+
+/* ══════════════ HERO ══════════════ */
+.hero {
+  position: relative; z-index: 10;
+  text-align: center;
+  padding: 5rem 1.5rem 3rem;
+}
+
+.badge-18 {
+  display: inline-block;
+  font-family: 'Orbitron', monospace;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--neon-yellow);
+  border: 1px solid var(--neon-yellow);
+  padding: 4px 14px;
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+  animation: pulse-yellow 2s ease-in-out infinite;
+}
+@keyframes pulse-yellow {
+  0%,100% { box-shadow: 0 0 6px var(--neon-yellow); }
+  50%      { box-shadow: 0 0 20px var(--neon-yellow), 0 0 40px rgba(255,230,0,0.3); }
+}
+
+.hero-title {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(2rem, 7vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-pink) 50%, var(--neon-purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+  background-size: 200% auto;
+}
+@keyframes shimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.hero-jp {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 13px; font-weight: 300;
+  color: var(--neon-cyan);
+  letter-spacing: 6px;
+  margin-top: 0.5rem;
+  opacity: 0.7;
+}
+
+.hero-sub {
+  margin: 1.5rem auto 0;
+  max-width: 520px;
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.hero-sub em {
+  color: var(--neon-pink);
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* ── Glitchy count ── */
+.count-strip {
+  position: relative; z-index: 10;
+  display: flex; justify-content: center; gap: 3rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(0,245,255,0.15);
+  border-bottom: 1px solid rgba(0,245,255,0.15);
+  margin: 2rem 0;
+}
+.count-item { text-align: center; }
+.count-num {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 28px; color: var(--neon-cyan);
+  animation: glitch-num 5s infinite;
+}
+@keyframes glitch-num {
+  0%,90%,100% { text-shadow: none; }
+  92% { text-shadow: 2px 0 var(--neon-pink), -2px 0 var(--neon-cyan); }
+  94% { text-shadow: -2px 0 var(--neon-pink), 2px 0 var(--neon-cyan); }
+  96% { text-shadow: none; }
+}
+.count-label {
+  font-size: 10px; letter-spacing: 2px;
+  color: var(--text-muted); text-transform: uppercase;
+}
+
+/* ── Search ── */
+.search-wrap {
+  position: relative; z-index: 10;
+  display: flex; gap: 0;
+  max-width: 480px; margin: 0 auto 3rem;
+  padding: 0 1.5rem;
+}
+.search-wrap input {
+  flex: 1;
+  background: rgba(0,245,255,0.06);
+  border: 1px solid rgba(0,245,255,0.3);
+  border-right: none;
+  border-radius: 4px 0 0 4px;
+  padding: 0.75rem 1rem;
+  color: var(--text-primary);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.search-wrap input::placeholder { color: var(--text-muted); }
+.search-wrap input:focus {
+  border-color: var(--neon-cyan);
+  background: rgba(0,245,255,0.1);
+}
+.search-btn {
+  background: var(--neon-pink);
+  border: none; border-radius: 0 4px 4px 0;
+  padding: 0.75rem 1.25rem;
+  color: #fff; font-family: 'Orbitron', monospace;
+  font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.search-btn:hover { background: var(--neon-purple); }
+
+/* ── Section heading ── */
+.section-head {
+  position: relative; z-index: 10;
+  text-align: center; margin-bottom: 2rem;
+}
+.section-head h2 {
+  font-family: 'Orbitron', monospace;
+  font-size: 13px; font-weight: 700; letter-spacing: 4px;
+  color: var(--neon-cyan); text-transform: uppercase;
+}
+.section-head .divider {
+  display: inline-block; width: 60px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--neon-pink), transparent);
+  margin: 8px auto; display: block;
+}
+
+/* ── Language grid ── */
+.lang-grid {
+  position: relative; z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  padding: 0 1.5rem 1.5rem;
+  max-width: 1200px; margin: 0 auto;
+}
+.lang-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(0,245,255,0.1);
+  border-radius: 6px;
+  padding: 12px 14px;
+  text-align: center;
+  transition: all 0.25s ease;
+  cursor: default;
+  position: relative; overflow: hidden;
+}
+.lang-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(0,245,255,0.05));
+  opacity: 0; transition: opacity 0.25s;
+}
+.lang-card:hover {
+  border-color: var(--neon-cyan);
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 0 16px rgba(0,245,255,0.15), 0 4px 20px rgba(0,0,0,0.4);
+}
+.lang-card:hover::before { opacity: 1; }
+.lang-name {
+  font-size: 9px; letter-spacing: 2px;
+  color: var(--neon-pink); text-transform: uppercase;
+  margin-bottom: 6px; font-weight: 700;
+}
+.lang-word {
+  font-size: 17px; font-weight: 700;
+  color: var(--text-primary);
+  font-family: 'Noto Sans JP', sans-serif;
+}
+.lang-romanized {
+  font-size: 10px; color: var(--text-muted);
+  margin-top: 3px; font-family: 'Share Tech Mono', monospace;
+}
+
+/* ── Anime character box ── */
+.char-section {
+  position: relative; z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+  gap: 2rem; flex-wrap: wrap;
+  padding: 3rem 1.5rem;
+  margin: 2rem 0;
+  border-top: 1px solid rgba(255,45,120,0.2);
+  border-bottom: 1px solid rgba(255,45,120,0.2);
+}
+.char-bubble {
+  max-width: 320px;
+}
+.char-bubble h3 {
+  font-family: 'Orbitron', monospace;
+  font-size: 16px; color: var(--neon-yellow);
+  margin-bottom: 0.75rem; font-weight: 700;
+}
+.char-bubble p {
+  font-size: 15px; color: var(--text-muted); line-height: 1.7;
+}
+.char-bubble strong { color: var(--neon-pink); }
+
+/* Anime-style ASCII character */
+.anime-char {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px; line-height: 1.3;
+  color: var(--neon-cyan);
+  text-align: left;
+  animation: float 3s ease-in-out infinite;
+  white-space: pre;
+  background: rgba(0,245,255,0.04);
+  border: 1px solid rgba(0,245,255,0.2);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+/* ── Footer ── */
+.site-footer {
+  position: relative; z-index: 10;
+  text-align: center;
+  padding: 3rem 1.5rem 4rem;
+  border-top: 1px solid rgba(0,245,255,0.1);
+}
+.footer-big {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(3rem, 12vw, 8rem);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(0,245,255,0.2);
+  letter-spacing: 0.1em;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+.footer-msg {
+  font-size: 14px; color: var(--text-muted);
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 2px;
+}
+.footer-msg span { color: var(--neon-pink); }
+
+/* ── Glitch on title ── */
+.glitch { position: relative; display: inline-block; }
+.glitch::after {
+  content: attr(data-text);
+  position: absolute; left: 2px; top: 0;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink), var(--neon-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%);
+  animation: glitch-anim 4s infinite;
+  opacity: 0.7;
+}
+@keyframes glitch-anim {
+  0%,89%,100% { clip-path: polygon(0 0, 0 0, 0 0, 0 0); transform: none; }
+  90% { clip-path: polygon(0 20%, 100% 20%, 100% 35%, 0 35%); transform: translate(-3px, 1px); }
+  92% { clip-path: polygon(0 60%, 100% 60%, 100% 75%, 0 75%); transform: translate(3px, -1px); }
+  94% { clip-path: polygon(0 40%, 100% 40%, 100% 55%, 0 55%); transform: translate(-2px, 2px); }
+  96% { clip-path: polygon(0 0, 0 0, 0 0, 0 0); }
+}
+
+/* Filter bar */
+.filter-bar {
+  position: relative; z-index: 10;
+  display: flex; flex-wrap: wrap; gap: 8px;
+  justify-content: center; padding: 0 1.5rem 2rem;
+}
+.filter-btn {
+  background: transparent;
+  border: 1px solid rgba(0,245,255,0.25);
+  border-radius: 40px;
+  padding: 5px 16px;
+  color: var(--text-muted);
+  font-size: 11px; letter-spacing: 1px;
+  font-family: 'Share Tech Mono', monospace;
+  cursor: pointer; transition: all 0.2s;
+  text-transform: uppercase;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: rgba(0,245,255,0.12);
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+}
+
+/* hidden for filter */
+.lang-card.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+<div class="grid-floor"></div>
+<div class="scanlines"></div>
+
+<!-- Floating petals injected by JS -->
+
+<!-- ══ HERO ══ -->
+<header class="hero">
+  <div class="badge-18">⚠ 18+ EXCLUSIVE ACCESS ⚠</div>
+  <h1 class="hero-title glitch" data-text="NOTHING ZONE">NOTHING ZONE</h1>
+  <p class="hero-jp">ニャン · 아무것도 · 没有 · لا شيء · Rien</p>
+  <p class="hero-sub">
+    You've searched everywhere. The <em>ultimate</em> collection is finally here —
+    curated from every language, every culture, every corner of the universe.
+    Prepare yourself. 👀
+  </p>
+</header>
+
+<!-- ══ STATS ══ -->
+<div class="count-strip">
+  <div class="count-item">
+    <div class="count-num" id="langCount">0</div>
+    <div class="count-label">Languages</div>
+  </div>
+  <div class="count-item">
+    <div class="count-num">∞</div>
+    <div class="count-label">Content pieces</div>
+  </div>
+  <div class="count-item">
+    <div class="count-num">100%</div>
+    <div class="count-label">Nothing</div>
+  </div>
+</div>
+
+<!-- ══ SEARCH ══ -->
+<div class="search-wrap">
+  <input type="text" id="searchInput" placeholder="Search for something juicy..."/>
+  <button class="search-btn" onclick="filterCards()">SEARCH</button>
+</div>
+
+<!-- ══ ANIME SECTION ══ -->
+<div class="char-section">
+  <div class="anime-char">
+  (づ｡◕‿‿◕｡)づ
+  ┌─────────────┐
+  │  ( ͡° ͜ʖ ͡°) │
+  │  searching  │
+  │  the vault  │
+  └─────────────┘
+        ||
+     LOADING...
+  ████████░░ 80%
+  </div>
+  <div class="char-bubble">
+    <h3>✦ Our guide-chan says...</h3>
+    <p>
+      "Senpai, I searched the entire database for you!
+      Every folder. Every file. Every hidden directory.
+      I found <strong>absolutely nothing</strong> —
+      and trust me, it's <strong>glorious</strong>."
+      <br><br>
+      Available in <strong>100+ languages</strong> below ↓
+    </p>
+  </div>
+</div>
+
+<!-- ══ FILTER BAR ══ -->
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterRegion('all', this)">All</button>
+  <button class="filter-btn" onclick="filterRegion('europe', this)">Europe</button>
+  <button class="filter-btn" onclick="filterRegion('asia', this)">Asia</button>
+  <button class="filter-btn" onclick="filterRegion('mideast', this)">Middle East</button>
+  <button class="filter-btn" onclick="filterRegion('africa', this)">Africa</button>
+  <button class="filter-btn" onclick="filterRegion('americas', this)">Americas</button>
+</div>
+
+<!-- ══ SECTION HEADING ══ -->
+<div class="section-head">
+  <h2>The Complete Collection</h2>
+  <span class="divider"></span>
+</div>
+
+<!-- ══ LANGUAGE GRID ══ -->
+<div class="lang-grid" id="langGrid"></div>
+
+<!-- ══ FOOTER ══ -->
+<footer class="site-footer">
+  <div class="footer-big">NOTHING</div>
+  <p class="footer-msg">
+    You found it. All of it. In every language.<br>
+    <span>ничего · 何もない · لا شيء · nichts · rien · nada · nothing.</span>
+  </p>
+</footer>
+
+<script>
+const words = [
+  // Europe
+  {l:"English", w:"Nothing", r:"", region:"europe"},
+  {l:"Spanish", w:"Nada", r:"nah-dah", region:"americas"},
+  {l:"French", w:"Rien", r:"ree-en", region:"europe"},
+  {l:"German", w:"Nichts", r:"nikts", region:"europe"},
+  {l:"Italian", w:"Niente", r:"nee-en-teh", region:"europe"},
+  {l:"Portuguese", w:"Nada", r:"nah-dah", region:"americas"},
+  {l:"Dutch", w:"Niets", r:"neets", region:"europe"},
+  {l:"Polish", w:"Nic", r:"neets", region:"europe"},
+  {l:"Swedish", w:"Ingenting", r:"ing-en-ting", region:"europe"},
+  {l:"Norwegian", w:"Ingenting", r:"ing-en-ting", region:"europe"},
+  {l:"Danish", w:"Ingenting", r:"", region:"europe"},
+  {l:"Finnish", w:"Ei mitään", r:"ay mi-tahn", region:"europe"},
+  {l:"Greek", w:"Τίποτα", r:"teepota", region:"europe"},
+  {l:"Romanian", w:"Nimic", r:"nee-meek", region:"europe"},
+  {l:"Hungarian", w:"Semmi", r:"shem-mee", region:"europe"},
+  {l:"Czech", w:"Nic", r:"neets", region:"europe"},
+  {l:"Slovak", w:"Nič", r:"nitch", region:"europe"},
+  {l:"Croatian", w:"Ništa", r:"neesh-ta", region:"europe"},
+  {l:"Serbian", w:"Ништа", r:"neesh-ta", region:"europe"},
+  {l:"Bulgarian", w:"Нищо", r:"nish-to", region:"europe"},
+  {l:"Ukrainian", w:"Нічого", r:"nee-cho-ho", region:"europe"},
+  {l:"Lithuanian", w:"Nieko", r:"nyeh-koh", region:"europe"},
+  {l:"Latvian", w:"Nekas", r:"neh-kas", region:"europe"},
+  {l:"Estonian", w:"Mitte midagi", r:"", region:"europe"},
+  {l:"Slovenian", w:"Nič", r:"nitch", region:"europe"},
+  {l:"Albanian", w:"Asgjë", r:"as-glyuh", region:"europe"},
+  {l:"Macedonian", w:"Ништо", r:"neesh-to", region:"europe"},
+  {l:"Catalan", w:"Res", r:"rehs", region:"europe"},
+  {l:"Basque", w:"Ezer ez", r:"", region:"europe"},
+  {l:"Galician", w:"Nada", r:"nah-dah", region:"europe"},
+  {l:"Welsh", w:"Dim byd", r:"dim beed", region:"europe"},
+  {l:"Irish", w:"Dada", r:"dah-dah", region:"europe"},
+  {l:"Scottish Gaelic", w:"Dad", r:"", region:"europe"},
+  {l:"Icelandic", w:"Ekkert", r:"ek-kert", region:"europe"},
+  {l:"Maltese", w:"Xejn", r:"shayn", region:"europe"},
+  {l:"Luxembourgish", w:"Näischt", r:"naysht", region:"europe"},
+  {l:"Faroese", w:"Einki", r:"ayn-kee", region:"europe"},
+  {l:"Occitan", w:"Ren", r:"ren", region:"europe"},
+  {l:"Breton", w:"Netra", r:"neh-tra", region:"europe"},
+  {l:"Corsican", w:"Nunda", r:"noon-da", region:"europe"},
+  {l:"Sardinian", w:"Nudda", r:"nood-da", region:"europe"},
+  // Russia/Slavic
+  {l:"Russian", w:"Ничего", r:"nee-cheh-voh", region:"europe"},
+  {l:"Belarusian", w:"Нічога", r:"nee-cho-ha", region:"europe"},
+  // Middle East
+  {l:"Arabic", w:"لا شيء", r:"la shay'", region:"mideast"},
+  {l:"Hebrew", w:"כלום", r:"kloom", region:"mideast"},
+  {l:"Persian", w:"هیچ چیز", r:"hich chiz", region:"mideast"},
+  {l:"Urdu", w:"کچھ نہیں", r:"kuch nahin", region:"mideast"},
+  {l:"Pashto", w:"هیڅ شی", r:"heech shay", region:"mideast"},
+  {l:"Turkish", w:"Hiçbir şey", r:"hich-bir shay", region:"mideast"},
+  {l:"Georgian", w:"არაფერი", r:"ara-peri", region:"mideast"},
+  {l:"Armenian", w:"Ոչինչ", r:"voch-inch", region:"mideast"},
+  {l:"Azerbaijani", w:"Heç nə", r:"hech nah", region:"mideast"},
+  // Asia
+  {l:"Chinese", w:"没有", r:"méi yǒu", region:"asia"},
+  {l:"Japanese", w:"何もない", r:"nani mo nai", region:"asia"},
+  {l:"Korean", w:"아무것도", r:"a-mu-geot-do", region:"asia"},
+  {l:"Hindi", w:"कुछ नहीं", r:"kuch nahin", region:"asia"},
+  {l:"Bengali", w:"কিছুই না", r:"kichhu na", region:"asia"},
+  {l:"Vietnamese", w:"Không có gì", r:"khong ko zi", region:"asia"},
+  {l:"Thai", w:"ไม่มีอะไร", r:"mai mee arai", region:"asia"},
+  {l:"Indonesian", w:"Tidak ada", r:"tee-dak ah-dah", region:"asia"},
+  {l:"Malay", w:"Tiada", r:"tee-ah-dah", region:"asia"},
+  {l:"Filipino", w:"Wala", r:"wah-lah", region:"asia"},
+  {l:"Mongolian", w:"Юу ч биш", r:"yuu ch bish", region:"asia"},
+  {l:"Nepali", w:"केही छैन", r:"kehi chhaina", region:"asia"},
+  {l:"Sinhala", w:"කිසිවක් නැත", r:"kisiwak neth", region:"asia"},
+  {l:"Tamil", w:"எதுவும் இல்லை", r:"ethuvaum illai", region:"asia"},
+  {l:"Telugu", w:"ఏమీ లేదు", r:"emi ledu", region:"asia"},
+  {l:"Kannada", w:"ಏನೂ ಇಲ್ಲ", r:"enu illa", region:"asia"},
+  {l:"Malayalam", w:"ഒന്നുമില്ല", r:"onnumilla", region:"asia"},
+  {l:"Punjabi", w:"ਕੁਝ ਨਹੀਂ", r:"kuch nahin", region:"asia"},
+  {l:"Gujarati", w:"કંઈ નહીં", r:"kanee nahin", region:"asia"},
+  {l:"Marathi", w:"काहीच नाही", r:"kahich nahi", region:"asia"},
+  {l:"Burmese", w:"ဘာမှမဟုတ်", r:"ba hma ma hout", region:"asia"},
+  {l:"Khmer", w:"គ្មានអ្វី", r:"k'maan avey", region:"asia"},
+  {l:"Lao", w:"ບໍ່ມີຫຍັງ", r:"bo mee nyang", region:"asia"},
+  {l:"Tibetan", w:"གང་ཡང་མེད", r:"gang yang med", region:"asia"},
+  {l:"Kazakh", w:"Ештеңе", r:"esh-te-ne", region:"asia"},
+  {l:"Uzbek", w:"Hech narsa", r:"hech nar-sah", region:"asia"},
+  {l:"Kyrgyz", w:"Эч нерсе", r:"ech ner-seh", region:"asia"},
+  {l:"Tajik", w:"Ҳеҷ чиз", r:"hech chiz", region:"asia"},
+  {l:"Turkmen", w:"Hiç zat", r:"hich zaht", region:"asia"},
+  // Africa
+  {l:"Swahili", w:"Kitu", r:"kee-too", region:"africa"},
+  {l:"Yoruba", w:"Ohunkohun", r:"oh-hun-ko-hun", region:"africa"},
+  {l:"Zulu", w:"Lutho", r:"loo-toh", region:"africa"},
+  {l:"Amharic", w:"ምንም", r:"minim", region:"africa"},
+  {l:"Hausa", w:"Komai", r:"koh-my", region:"africa"},
+  {l:"Somali", w:"Waxba", r:"wahk-bah", region:"africa"},
+  {l:"Igbo", w:"Ọ dịghị ihe", r:"o di-ghi ee-he", region:"africa"},
+  {l:"Xhosa", w:"Akukho", r:"a-koo-kho", region:"africa"},
+  {l:"Afrikaans", w:"Niks", r:"niks", region:"africa"},
+  // Universal / constructed
+  {l:"Esperanto", w:"Nenio", r:"neh-nee-oh", region:"europe"},
+  {l:"Latin", w:"Nihil", r:"nee-hil", region:"europe"},
+];
+
+const grid = document.getElementById('langGrid');
+let currentRegion = 'all';
+let searchTerm = '';
+
+function renderCards() {
+  grid.innerHTML = '';
+  words.forEach(({l, w, r, region}) => {
+    const matchesRegion = currentRegion === 'all' || region === currentRegion;
+    const matchesSearch = l.toLowerCase().includes(searchTerm) || w.toLowerCase().includes(searchTerm);
+    if (!matchesRegion || !matchesSearch) return;
+    const card = document.createElement('div');
+    card.className = 'lang-card';
+    card.innerHTML = `<div class="lang-name">${l}</div><div class="lang-word">${w}</div>${r ? `<div class="lang-romanized">${r}</div>` : ''}`;
+    grid.appendChild(card);
+  });
+  document.getElementById('langCount').textContent = grid.children.length;
+}
+
+function filterRegion(region, btn) {
+  currentRegion = region;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards();
+}
+
+function filterCards() {
+  searchTerm = document.getElementById('searchInput').value.toLowerCase();
+  renderCards();
+}
+
+document.getElementById('searchInput').addEventListener('input', () => {
+  searchTerm = document.getElementById('searchInput').value.toLowerCase();
+  renderCards();
+});
+
+// Count up animation
+renderCards();
+const target = words.length;
+let current = 0;
+const el = document.getElementById('langCount');
+const timer = setInterval(() => {
+  current = Math.min(current + 3, target);
+  el.textContent = current;
+  if (current >= target) clearInterval(timer);
+}, 30);
+
+// Floating petals
+for (let i = 0; i < 12; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.top = '-40px';
+  p.style.animationDuration = (6 + Math.random() * 10) + 's';
+  p.style.animationDelay = (Math.random() * 10) + 's';
+  p.style.width = p.style.height = (8 + Math.random() * 12) + 'px';
+  const hues = ['#ff2d78','#bf00ff','#00f5ff','#ffe600'];
+  p.style.background = hues[Math.floor(Math.random() * hues.length)];
+  document.body.appendChild(p);
+}
+</script>
+</body>
+</html>
